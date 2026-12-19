@@ -1,0 +1,387 @@
+.actions,
+.numbers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.actions > * {
+  max-width: 100%;
+}
+.actions input:not([type="checkbox"]),
+.actions select {
+  width: auto;
+  flex: 1 1 110px;
+}
+.actions button {
+  padding: 7px 10px;
+}
+.actions button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on);
+}
+.actions.tabs {
+  gap: 4px;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--solid);
+}
+.studyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-block: var(--gap);
+  align-items: start;
+}
+.stack {
+  display: grid;
+  gap: var(--gap);
+}
+.numbers {
+  margin: 16px 0 12px;
+  gap: 10px;
+}
+.numbers div {
+  flex: 1 0 78px;
+}
+.numbers b {
+  font:
+    800 1.26rem Manrope,
+    Noto,
+    sans-serif;
+}
+.numbers small,
+.advice small {
+  display: block;
+  margin: 0 0 4px;
+}
+.studyRow,
+.branch {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.branch .branch {
+  margin-inline-start: clamp(3px, 1.5cqw, 20px);
+  padding: 6px 0;
+}
+.branch summary {
+  justify-content: space-between;
+}
+.branch .studyRow {
+  padding-left: 8px;
+}
+.branch .studyRow .actions,
+.studyRow > .actions {
+  margin-top: 6px;
+}
+.hint,
+.recommend {
+  background: color-mix(in srgb, var(--accent) 7%, var(--paper));
+  border-radius: 13px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.next .actions input {
+  flex: 0 1 60px;
+}
+.next .actions select {
+  max-width: 145px;
+}
+.recommend small {
+  color: var(--accent);
+  font-weight: 700;
+}
+.recommend h2 {
+  margin: 6px 0;
+}
+.recommend p,
+.next p,
+.daily p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.next .head svg {
+  color: var(--accent);
+}
+.next .head,
+.daily .head {
+  margin-bottom: 14px;
+}
+.studyGrid > .daily,
+.studyGrid > .next {
+  align-self: stretch;
+}
+.studyGrid > .panel {
+  padding: clamp(14px, 1.7cqw, 24px);
+}
+.advice {
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--warm) 8%, var(--paper));
+  border-radius: 12px;
+  margin: 6px 0;
+  justify-content: space-between;
+}
+.advice button:first-child {
+  flex: 1;
+  text-align: start;
+  justify-content: start;
+  font-weight: 450;
+  padding: 10px 13px;
+}
+.advice small {
+  margin: 4px 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.panel.alerts {
+  height: auto;
+  max-height: none;
+}
+.planRow {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.planRow > div:first-child {
+  flex: 1 1 195px;
+}
+.planRow .actions {
+  gap: 2px;
+}
+.planRow .actions button {
+  padding: 6px;
+}
+.planRow summary {
+  padding: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.planRow details[open] {
+  padding: 6px 0;
+}
+.panel.daily .head,
+.studyRow .split,
+.panel > .head,
+.studyRow > .split {
+  flex-wrap: wrap;
+}
+.panel > .head h3 {
+  flex: 1 1 auto;
+}
+.lab > .actions,
+.lab > .split {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lab .actions {
+  margin-top: 12px;
+}
+.lab > .split button:last-child {
+  width: auto;
+}
+dialog:fullscreen {
+  background: var(--bg);
+  display: grid;
+  align-content: center;
+}
+dialog:fullscreen .inside {
+  width: min(100%, 600px);
+  margin: auto;
+}
+dialog:not(.tourDialog) {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.settings {
+  overscroll-behavior: contain;
+}
+main {
+  padding-bottom: calc(94px + env(safe-area-inset-bottom));
+}
+.greeting h1 {
+  max-width: 18ch;
+}
+@container (max-width:750px) {
+  .studyGrid {
+    grid-template-columns: 1fr;
+  }
+  .studyGrid > .panel {
+    padding: 14px;
+  }
+  .studyGrid .head {
+    gap: 7px;
+  }
+  .studyGrid .head h3 {
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 600px) {
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .actions button,
+  .studyRow button,
+  .tabs button,
+  .advice button {
+    min-height: 40px;
+  }
+  .next .actions button {
+    padding: 5px 7px;
+  }
+  .numbers div {
+    flex: 1 1 40%;
+  }
+  .page > .grid {
+    grid-template-columns: 1fr;
+  }
+  .head,
+  .split {
+    flex-wrap: wrap;
+  }
+  .planRow > div:first-child {
+    flex-basis: 100%;
+  }
+  .settings .head {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 435px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .pair > label {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reserved > main {
+  height: calc(100dvh - 84px - env(safe-area-inset-bottom));
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.buddyBar {
+  position: fixed;
+  bottom: 0;
+  left: var(--rail);
+  right: 0;
+  padding: 6px 172px calc(6px + env(safe-area-inset-bottom)) 14px;
+  display: flex;
+  align-items: center;
+  min-height: calc(84px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.buddyBar button {
+  color: var(--accent);
+  font-size: 0.95rem;
+  text-align: start;
+}
+@media (max-width: 540px) {
+  .buddyBar {
+    padding-right: 150px;
+    padding-left: 6px;
+  }
+  .buddyBar button {
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 355px) {
+  .buddyBar {
+    padding-right: 136px;
+  }
+  .buddyBar button {
+    font-size: 0.76rem;
+  }
+}
+@media (max-height: 480px) {
+  .reserved > main {
+    height: calc(100dvh - 68px);
+  }
+  .buddyBar {
+    min-height: 68px;
+  }
+  .buddyTravel {
+    bottom: 2px;
+  }
+}
+#root > .reserved > main {
+  padding-bottom: 18px !important;
+}
+
+#root:has(.reminder) .buddyTravel,
+#root:has(.reminder) .buddyBar {
+  visibility: hidden;
+}
+#root > .toast.reminder {
+  bottom: calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 12px;
+  max-height: 22dvh;
+  overflow: auto;
+}
+#root:has(.reminder) > .toast:not(.reminder) {
+  bottom: 100px;
+}
+#root:has(.float) > .toast.reminder {
+  bottom: 76px;
+}
+.toast:not(.reminder) {
+  pointer-events: none;
+}
+.toast button {
+  pointer-events: auto;
+}
+@media (max-width: 600px) {
+  .toast.reminder {
+    font-size: 0.9rem;
+    gap: 0;
+  }
+  .toast.reminder span {
+    max-height: 30px;
+  }
+}
+
+.branchActions {
+  margin-bottom: 4px;
+}
+.branchActions button {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 34px;
+}
+@container (max-width:450px) {
+  .newcomer .metrics .weekly {
+    min-height: 80px;
+  }
+  .newcomer .metrics .weekly .split,
+  .newcomer .metrics .weekly progress {
+    display: none;
+  }
+  .newcomer + .studyGrid > .next .actions {
+    gap: 4px;
+  }
+  .newcomer + .studyGrid > .next .primary {
+    width: 100%;
+  }
+  .newcomer + .studyGrid > .next p {
+    margin: 6px 0 12px;
+  }
+}
+@container (min-width:751px) {
+  .newcomer .metrics {
+    grid-template-columns: 1.1fr 1fr 1.1fr;
+  }
+  .newcomer .metrics .conf {
+    display: none;
+  }
+}

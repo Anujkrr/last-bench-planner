@@ -1,0 +1,861 @@
+body:has(.tourLaunch) #root > .shell > main {
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+body:has(.tourLaunch.aboveTimer) #root > .shell > main {
+  padding-bottom: calc(160px + env(safe-area-inset-bottom));
+}
+body:has(.tourDialog[open]) {
+  overflow: hidden;
+}
+dialog.tourDialog,
+dialog.tourDialog:has(.calendar) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: none;
+}
+.tourDialog::backdrop {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+.tourScene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.tourScroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.tourScene .shell {
+  filter: none;
+}
+.tourDialog .tourScene .calendar {
+  min-height: 0;
+  --cell: 80px;
+}
+.tourDialog .tourScene .mini {
+  --cell: 42px;
+}
+.tourScene dialog[open] {
+  position: fixed;
+  inset: 10px;
+  margin: auto;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 20px);
+  height: fit-content;
+  z-index: 12;
+  overflow-y: hidden;
+  box-shadow:
+    0 0 0 200vmax #13191a4d,
+    0 4px 20px #14181725;
+}
+.tourScene .settings {
+  max-width: calc(100% - 20px);
+  top: 10px;
+}
+.tourScene .settings,
+.tourScene aside,
+.tourScene .tourScroll,
+.tourScene dialog {
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+.tourSpot {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px #ff985b,
+    0 0 0 200vmax rgb(14 19 22 / 64%);
+  z-index: 1;
+}
+.tourCard {
+  position: absolute;
+  z-index: 2;
+  width: min(378px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 18px 20px 19px;
+  box-shadow: 0 12px 50px #10151b38;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  line-height: 1.45;
+}
+.tourTop,
+.tourMeta,
+.tourButtons,
+.tourIndex,
+.tourPicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tourTop b {
+  margin-right: auto;
+  line-height: 1.24;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+.tourTop small {
+  font-weight: 500;
+  line-height: 1.25;
+  font-size: 0.86rem;
+  margin-top: 2px;
+}
+.tourCard button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 11px;
+}
+.tourTop > button {
+  padding: 4px;
+  width: 38px;
+  flex: none;
+}
+.tourTop > button svg {
+  width: 20px;
+  height: 20px;
+}
+.tourPicker,
+.tourIndex {
+  position: relative;
+}
+.tourPicker select {
+  cursor: pointer;
+  font-size: 0.94rem;
+  padding: 6px 25px 6px 9px;
+  min-height: 36px;
+  font-weight: 600;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+.tourPicker svg,
+.tourIndex svg {
+  width: 15px;
+  pointer-events: none;
+}
+.tourPicker svg {
+  position: absolute;
+  right: 7px;
+}
+.tourCopy h2 {
+  font-size: 1.42rem;
+  line-height: 1.26;
+  margin: 17px 0 7px;
+}
+.tourCopy p {
+  color: var(--ink);
+  font-size: 1.03rem;
+  line-height: 1.56;
+  margin: 0 0 6px;
+}
+.tourMeta {
+  gap: 2px;
+}
+.tourMeta button {
+  font-size: 0.92rem;
+  padding-inline: 9px;
+}
+.tourMeta button svg {
+  width: 17px;
+}
+.tourIndex {
+  margin-right: auto;
+  min-height: 40px;
+  gap: 6px;
+}
+.tourIndex b {
+  font-size: 0.94rem;
+}
+.tourIndex select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  font-size: 16px;
+}
+.tourIndex:focus-within {
+  outline: 3px solid #dd7539;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.tourCard progress {
+  margin: 1px 0 15px;
+  height: 5px;
+  --accent: #eb7638;
+}
+.tourButtons {
+  justify-content: space-between;
+  gap: 10px;
+}
+.tourButtons button {
+  padding: 8px 13px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
+.tourButtons .primary {
+  flex: 1;
+  max-width: 55%;
+  background: #202426;
+  color: white;
+  border-color: transparent;
+}
+.dark .tourButtons .primary {
+  background: #f4f5f4;
+  color: #202426;
+}
+@media (max-width: 939px) and (min-height: 530px), (max-width: 559px) {
+  .tourCard {
+    width: min(465px, calc(100% - 28px));
+    padding: 15px 17px calc(14px + env(safe-area-inset-bottom));
+    max-height: 63%;
+  }
+  .tourMeta button,
+  .tourTop > button,
+  .tourIndex {
+    min-height: 40px;
+  }
+  .tourCopy h2 {
+    margin-top: 12px;
+  }
+  .tourButtons button {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 520px) {
+  .tourButtons button {
+    gap: 4px;
+  }
+  .tourTop {
+    gap: 6px;
+  }
+  .tourPicker select {
+    max-width: 100px;
+  }
+}
+@media (max-height: 529px) and (min-width: 560px) {
+  .tourCard {
+    width: clamp(275px, 41vw, 370px);
+    padding: 10px 13px;
+  }
+  .tourCopy h2 {
+    font-size: 1.22rem;
+    margin: 7px 0;
+  }
+  .tourCopy p {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .tourCard progress {
+    margin: 0 0 7px;
+  }
+}
+@media (max-width: 360px), (max-height: 630px) {
+  .tourCard {
+    padding: 10px 12px 12px;
+  }
+  .tourTop b {
+    font-size: 0.94rem;
+  }
+  .tourTop {
+    gap: 5px;
+  }
+  .tourTop > button {
+    width: 34px;
+  }
+  .tourCopy h2 {
+    font-size: 1.24rem;
+    margin: 7px 0 5px;
+  }
+  .tourCopy p {
+    font-size: 1rem;
+    line-height: 1.43;
+  }
+  .tourCard progress {
+    margin: 1px 0 9px;
+  }
+}
+@media (max-height: 529px) and (max-width: 700px) {
+  .tourTop {
+    gap: 4px;
+  }
+  .tourTop > button {
+    width: 27px;
+  }
+  .tourPicker select {
+    max-width: 85px;
+  }
+  .tourButtons button {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+}
+svg.buddyArt {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: block;
+}
+.buddyHeader {
+  flex: 1;
+  overflow: hidden;
+}
+.buddyHeader .editBuddy {
+  padding: 3px 8px 3px 3px;
+  gap: 9px;
+  max-width: 100%;
+  text-align: start;
+  border-radius: 16px;
+}
+.buddyHeader .editBuddy:focus-visible {
+  outline-offset: -3px;
+}
+.editBuddy b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1.09rem;
+}
+.editBuddy small {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.editBuddy small svg {
+  width: 12px;
+  height: 12px;
+}
+.tourMeta .tourReplay {
+  padding-inline: 8px;
+}
+.tourMeta[data-audio="playing"] .tourSpeak {
+  background: #feedde;
+  color: #7d3108;
+}
+.tourMeta .tourSpeak,
+.tourMeta button {
+  gap: 5px;
+  padding-inline: 7px;
+  white-space: nowrap;
+}
+.buddyDialog {
+  width: min(416px, calc(100% - 24px));
+  max-height: calc(100dvh - 28px);
+  border-radius: 23px;
+  box-shadow: 0 12px 48px #080d1030;
+  overscroll-behavior: contain;
+}
+.buddyDialog form {
+  padding: 16px 21px 21px;
+  gap: 16px;
+}
+.buddyDialog h2 {
+  font-size: 1.38rem;
+}
+.buddyDialog .split button {
+  width: 40px;
+  height: 40px;
+}
+.buddyHero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border-radius: 17px;
+  padding: 12px;
+  color: #241f25;
+}
+.buddyHero svg.buddyArt {
+  width: 88px;
+  height: 88px;
+}
+.buddyHero div {
+  position: relative;
+  font-size: 1.06rem;
+  background: #fff;
+  padding: 11px 17px;
+  border-radius: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.buddyHero div::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: -6px;
+  width: 13px;
+  height: 13px;
+  background: white;
+  transform: rotate(45deg);
+}
+.buddyGrid,
+.buddyLooks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.buddyGrid button,
+.buddyLooks button {
+  padding: 8px 1px;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  gap: 6px;
+}
+.buddyGrid button[aria-pressed="true"],
+.buddyLooks button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #f58945;
+  background: color-mix(in srgb, #ffba71 17%, var(--paper));
+  border-color: #f58945;
+  color: var(--ink);
+}
+.buddyName {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+.buddyName label {
+  flex: 1;
+}
+.buddyName input {
+  font-size: 16px;
+}
+.buddyName button {
+  width: 44px;
+  height: 42px;
+}
+.buddyLooks {
+  margin-top: 7px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.buddyLooks svg.buddyArt {
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 390px), (max-height: 530px) {
+  .tourMeta button {
+    font-size: 0.86rem;
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .tourMeta button svg {
+    width: 16px;
+  }
+  .tourMeta .tourReplay {
+    padding-inline: 5px;
+  }
+  .tourIndex {
+    gap: 3px;
+  }
+  .tourIndex b {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+  .buddyHeader .editBuddy {
+    gap: 5px;
+    padding: 2px;
+  }
+  .editBuddy svg.buddyArt {
+    height: 36px;
+    width: 36px;
+  }
+  .buddyDialog form {
+    padding: 12px;
+    gap: 12px;
+  }
+  .buddyGrid svg.buddyArt {
+    width: 36px;
+    height: 36px;
+  }
+  .buddyGrid button,
+  .buddyLooks button {
+    font-size: 0.81rem;
+  }
+  .buddyHero svg.buddyArt {
+    width: 70px;
+    height: 70px;
+  }
+  .buddyHero div {
+    font-size: 0.98rem;
+    padding: 8px 10px;
+  }
+}
+
+/* The travel layer stays transparent to the rest of the page. */
+.buddyTravel {
+  position: fixed;
+  inset: max(10px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    calc(14px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  pointer-events: none;
+  z-index: 6;
+}
+.buddyTravel.aboveTimer {
+  bottom: calc(80px + env(safe-area-inset-bottom));
+}
+.buddyDock {
+  position: absolute;
+  pointer-events: auto;
+  width: max-content;
+  max-width: 100%;
+  isolation: isolate;
+}
+.buddyDock,
+.buddyDock button,
+.tourCard .cardMove,
+.editBuddy {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.buddyDock[data-dragging] button,
+.cardMove:active,
+.editBuddy:active {
+  cursor: grabbing;
+}
+.buddyDock[data-dragging] {
+  filter: drop-shadow(0 6px 9px #141e2338);
+}
+.tourLaunch,
+.tourLaunch:hover {
+  position: relative;
+  height: 68px;
+  padding: 0 32px 0 0;
+  gap: 4px;
+  background: transparent;
+  color: #fff;
+  font:
+    800 1rem Manrope,
+    Noto,
+    sans-serif;
+  filter: none;
+  max-width: 100%;
+  border-radius: 32px;
+}
+.tourLaunch::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0 3px 12px;
+  z-index: -1;
+  border-radius: 32px;
+  background: #213935;
+  box-shadow:
+    0 4px 14px #11251f26,
+    0 1px 3px #11251f30;
+  border: 1.5px solid #ffffffa6;
+}
+.tourLaunch:hover::before {
+  background: #2c504a;
+}
+.dark .tourLaunch::before {
+  background: #28493f;
+  border-color: #95c4ae;
+}
+.buddyTag {
+  display: grid;
+  text-align: start;
+  max-width: 90px;
+  line-height: 1.22;
+  padding-top: 6px;
+  gap: 2px;
+}
+.buddyTag b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.04rem;
+}
+.buddyTag > span {
+  font-size: 0.8rem;
+  color: #ffcf98;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+.tourLaunch svg.buddyArt {
+  width: 65px;
+  height: 69px;
+  filter: drop-shadow(0 1px 0 white) drop-shadow(0 2px 2px #17252130);
+}
+.buddyMove {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  width: 32px;
+  height: 50px;
+  min-height: 0;
+  padding: 0 4px 0 0;
+  border-radius: 0 24px 24px 0;
+}
+.buddyMove span {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, #dddcca 1.3px, transparent 1.6px) 0 0/6px
+    6px;
+}
+.buddyMove:hover {
+  background: #ffffff19;
+  filter: none;
+}
+.tourCard {
+  padding-top: 0;
+}
+.tourCard .cardMove {
+  margin: 0 auto;
+  min-height: 22px;
+  width: 80px;
+  padding: 0;
+}
+.cardMove span {
+  width: 43px;
+  height: 4px;
+  border-radius: 10px;
+  background: var(--muted);
+  opacity: 0.45;
+}
+.cardMove:hover span,
+.cardMove:focus-visible span,
+.tourCard[data-dragging] .cardMove span {
+  background: var(--focus);
+  opacity: 1;
+}
+.tourCard[data-dragging] {
+  box-shadow: 0 18px 55px #121b2066;
+}
+.buddyHeader .editBuddy svg.buddyArt {
+  width: 54px;
+  height: 57px;
+}
+.buddyHero svg.buddyArt {
+  width: 104px;
+  height: 111px;
+}
+.moodList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 6px;
+  gap: 5px;
+}
+.moodList button {
+  padding: 6px 2px;
+  font-size: 0.88rem;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.moodList .buddyArt {
+  width: 30px;
+  height: 30px;
+}
+.moodList button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: #f58945;
+  box-shadow: inset 0 0 0 1px #f58945;
+  color: var(--ink);
+}
+.buddyArt .joyEye,
+.buddyArt .sleepEye,
+.buddyArt .starEye,
+.buddyArt[data-mood="smile"] .buddyEye,
+.buddyArt[data-mood="star"] .buddyEye,
+.buddyArt[data-state="sleep"] .buddyEye,
+.talks .buddySmile {
+  display: none;
+}
+.buddyArt[data-mood="smile"]:not([data-state="sleep"]) .joyEye,
+.buddyArt[data-mood="star"]:not([data-state="sleep"]) .starEye,
+.buddyArt[data-state="sleep"] .sleepEye {
+  display: inline;
+}
+.buddyDock[data-dragging] .buddyEye,
+.buddyDock[data-dragging] .joyEye {
+  display: none !important;
+}
+.buddyDock[data-dragging] .starEye {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) [data-reading] .buddyEye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: buddyBlink 5.8s infinite;
+  }
+  :root:not(.still) .buddyDock .buddyHead,
+  :root:not(.still) .buddyHero .buddyHead {
+    transform-origin: 50px 75px;
+    animation: lookUp 7s ease-in-out infinite;
+  }
+  :root:not(.still) [data-reading] .buddyStars,
+  :root:not(.still) [data-reading] .buddyLight {
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+  :root:not(.still) .buddyDock:is(:hover, [data-dragging]) .buddyHead {
+    animation: none;
+    transform: rotate(-8deg);
+  }
+  :root:not(.still) .buddyDock[data-dragging] .puppyEars {
+    transform-origin: 50px 38px;
+    animation: flap 0.24s ease-in-out infinite alternate;
+  }
+  :root:not(.still) .talks .chatMouth path {
+    transform-origin: 50px 66px;
+    animation: speak 0.64s ease-in-out infinite;
+  }
+  :root:not(.still) .talks .buddyHead {
+    transform-origin: 50px 71px;
+    animation: nod 2.7s ease-in-out infinite;
+  }
+  @keyframes buddyBlink {
+    0%,
+    68%,
+    72%,
+    100% {
+      transform: scaleY(1);
+    }
+    70% {
+      transform: scaleY(0.06);
+    }
+  }
+  @keyframes lookUp {
+    0%,
+    65%,
+    93%,
+    100% {
+      transform: none;
+    }
+    74%,
+    81% {
+      transform: translateY(-3px) rotate(-6deg);
+    }
+    87% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    55% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes speak {
+    0%,
+    55%,
+    100% {
+      transform: scaleY(0.26);
+    }
+    27% {
+      transform: scaleY(1.12);
+    }
+    80% {
+      transform: scaleY(0.75);
+    }
+  }
+  @keyframes nod {
+    0%,
+    50%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: rotate(-6deg) translateY(-2px);
+    }
+    75% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes flap {
+    to {
+      transform: scale(1.08, 0.75);
+    }
+  }
+}
+@media (max-width: 520px), (max-height: 600px) {
+  .tourLaunch {
+    height: 60px;
+    gap: 2px;
+    padding-right: 30px;
+  }
+  .tourLaunch::before {
+    inset: 7px 0 3px 9px;
+  }
+  .tourLaunch svg.buddyArt {
+    width: 56px;
+    height: 60px;
+  }
+  .buddyMove {
+    top: 10px;
+    height: 44px;
+    width: 29px;
+  }
+  .buddyTag {
+    max-width: 70px;
+  }
+  .buddyHeader .editBuddy svg.buddyArt {
+    width: 42px;
+    height: 45px;
+  }
+  .buddyHeader .editBuddy {
+    gap: 5px;
+    padding: 1px;
+  }
+  .buddyHero svg.buddyArt {
+    width: 78px;
+    height: 84px;
+  }
+  .buddyDialog form {
+    gap: 11px;
+  }
+  .buddyDialog .moodList button {
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px), (max-height: 529px) {
+  .buddyDialog form {
+    gap: 9px;
+  }
+  .buddyHeader .editBuddy svg.buddyArt {
+    width: 36px;
+    height: 38px;
+  }
+  .tourCard .cardMove {
+    min-height: 18px;
+  }
+  .moodList .buddyArt {
+    width: 24px;
+    height: 24px;
+  }
+  .buddyHero {
+    padding: 6px;
+  }
+}

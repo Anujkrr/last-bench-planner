@@ -1,0 +1,8 @@
+docs/
+*.mp4
+*.webm
+*.zip
+*.log
+.env*
+*.pem
+*.key

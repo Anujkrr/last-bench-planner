@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "demo": true,
+  "sessions": [
+    {
+      "id": "s00",
+      "created": 1772865000000,
+      "date": "2026-03-07",
+      "subject": "Chemistry",
+      "minutes": 60,
+      "confidence": 3,
+      "goal": "goal0",
+      "chapter": "Organic chemistry",
+      "topic": "Reactions",
+      "type": "Revision"
+    },
+    {
+      "id": "s01",
+      "created": 1772865000001,
+      "date": "2026-03-07",
+      "subject": "Physics",
+      "minutes": 60,
+      "confidence": 4,
+      "goal": "goal1",
+      "chapter": "Vectors",
+      "topic": "Force",
+      "type": "Practice"
+    },
+    {
+      "id": "s10",
+      "created": 1772951400000,
+      "date": "2026-03-08",
+      "subject": "Physics",
+      "minutes": 105,
+      "confidence": 3,
+      "goal": "goal1",
+      "chapter": "Vectors",
+      "topic": "Force",
+      "type": "Revision"
+    },
+    {
+      "id": "s11",
+      "created": 1772951400001,
+      "date": "2026-03-08",
+      "subject": "Maths",
+      "minutes": 105,
+      "confidence": 4,
+      "goal": "goal2",
+      "chapter": "Algebra",
+      "topic": "Equations",
+      "type": "Practice"
+    },
+    {
+      "id": "s20",
+      "created": 1773037800000,
+      "date": "2026-03-09",
+      "subject": "Maths",
+      "minutes": 75,
+      "confidence": 3,
+      "goal": "goal2",
+      "chapter": "Algebra",
+      "topic": "Equations",
+      "type": "Revision"
+    },
+    {
+      "id": "s21",
+      "created": 1773037800001,
+      "date": "2026-03-09",
+      "subject": "Science",
+      "minutes": 75,
+      "confidence": 4,
+      "goal": "",
+      "chapter": "Organic chemistry",
+      "topic": "Reactions",
+      "type": "Practice"
+    },
+    {
+      "id": "s30",
+      "created": 1773124200000,
+      "date": "2026-03-10",
+      "subject": "Chemistry",
+      "minutes": 97,
+      "confidence": 4,
+      "goal": "goal0",
+      "chapter": "Organic chemistry",
+      "topic": "Reactions",
+      "type": "Revision"
+    },
+    {
+      "id": "s31",
+      "created": 1773124200001,
+      "date": "2026-03-10",
+      "subject": "Physics",
+      "minutes": 98,
+      "confidence": 5,
+      "goal": "goal1",
+      "chapter": "Vectors",
+      "topic": "Force",
+      "type": "Practice"
+    },
+    {
+      "id": "s40",
+      "created": 1773210600000,
+      "date": "2026-03-11",
+      "subject": "Physics",
+      "minutes": 112,
+      "confidence": 4,
+      "goal": "goal1",
+      "chapter": "Vectors",
+      "topic": "Force",
+      "type": "Revision"
+    },
+    {
+      "id": "s41",
+      "created": 1773210600001,
+      "date": "2026-03-11",
+      "subject": "Maths",
+      "minutes": 113,
+      "confidence": 5,
+      "goal": "goal2",
+      "chapter": "Algebra",
+      "topic": "Equations",
+      "type": "Practice"
+    },
+    {
+      "id": "s50",
+      "created": 1773297000000,
+      "date": "2026-03-12",
+      "subject": "Maths",
+      "minutes": 97,
+      "confidence": 4,
+      "goal": "goal2",
+      "chapter": "Algebra",
+      "topic": "Equations",
+      "type": "Revision"
+    },
+    {
+      "id": "s51",
+      "created": 1773297000001,
+      "date": "2026-03-12",
+      "subject": "Chemistry",
+      "minutes": 98,
+      "confidence": 5,
+      "goal": "goal0",
+      "chapter": "Organic chemistry",
+      "topic": "Reactions",
+      "type": "Practice"
+    },
+    {
+      "id": "s60",
+      "created": 1773383400000,
+      "date": "2026-03-13",
+      "subject": "Chemistry",
+      "minutes": 172,
+      "confidence": 5,
+      "goal": "goal0",
+      "chapter": "Organic chemistry",
+      "topic": "Reactions",
+      "type": "Revision"
+    },
+    {
+      "id": "s61",
+      "created": 1773383400001,
+      "date": "2026-03-13",
+      "subject": "Physics",
+      "minutes": 173,
+      "confidence": 5,
+      "goal": "goal1",
+      "chapter": "Vectors",
+      "topic": "Force",
+      "type": "Practice"
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal0",
+      "name": "JEE Main Revision",
+      "subject": "Chemistry",
+      "start": "2026-03-07",
+      "end": "2026-03-25",
+      "hours": 10,
+      "color": "#7c9e13",
+      "glyph": "Flag",
+      "milestones": "Organic chemistry"
+    },
+    {
+      "id": "goal1",
+      "name": "Physics · Mechanics",
+      "subject": "Physics",
+      "start": "2026-03-04",
+      "end": "2026-03-18",
+      "hours": 14,
+      "color": "#7968bf",
+      "glyph": "Book",
+      "milestones": "Vectors"
+    },
+    {
+      "id": "goal2",
+      "name": "Maths Practice",
+      "subject": "Maths",
+      "start": "2026-03-09",
+      "end": "2026-03-22",
+      "hours": 12,
+      "color": "#ea701b",
+      "glyph": "Lab",
+      "milestones": "Algebra"
+    }
+  ],
+  "plans": [
+    {
+      "id": "p",
+      "date": "2026-03-15",
+      "name": "Revise calculus",
+      "time": "10:00"
+    }
+  ],
+  "alarms": [],
+  "timer": null,
+  "target": 30,
+  "prefs": {}
+}

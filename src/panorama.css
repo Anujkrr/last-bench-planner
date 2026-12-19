@@ -1,0 +1,489 @@
+/* Both panoramas share a single local texture. Keep the sun and moon
+   circular and allow the outer trees to crop on narrower displays. */
+.panorama {
+  container-type: size;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffe5bb;
+}
+.panorama[data-scene="moon"] {
+  background: #284680;
+}
+.alpine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: max(100%, 408cqh);
+  aspect-ratio: 4.08;
+  translate: -50% 0;
+  background: url("./alpine.webp") center bottom / 100% auto no-repeat;
+}
+.sunlit-slope,
+.alpine-sky,
+.day-glow,
+.lunar-disc,
+.sky-flock {
+  position: absolute;
+  inset: 0;
+}
+.sunlit-slope {
+  background: url("./alpine.webp") center top / 100% auto no-repeat;
+  opacity: var(--light);
+  filter: hue-rotate(calc(-11deg * var(--dusk)))
+    saturate(calc(1 - var(--noon) * 0.21))
+    brightness(calc(1 + var(--noon) * 0.09));
+}
+.alpine-sky {
+  background: linear-gradient(#0b2259, #254990 29%, #866ea8 55%, #eca499 72%);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 2%,
+    black 13%,
+    black 86%,
+    transparent 99%
+  );
+}
+.day-glow {
+  opacity: clamp(0, calc(var(--light) * 1.18), 1);
+  background: linear-gradient(
+    #d97579 0%,
+    #ff9459 23%,
+    #ffce71 50%,
+    #ffe7a9 69%
+  );
+  filter: hue-rotate(calc(-16deg * var(--dusk)));
+}
+.day-glow::before,
+.day-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.day-glow::before {
+  opacity: var(--noon);
+  background: linear-gradient(#478fcc, #91c8ed 25%, #fff2d6 56%, #ffda96);
+}
+.day-glow::after {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    #fff6f132 65%,
+    #fee7f61a
+  );
+}
+.solar-path {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--sun-x), var(--sun-y));
+}
+.solar-disc {
+  position: absolute;
+  translate: -50% -50%;
+  width: calc(7.6% - var(--noon) * 1.5%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(165deg, #fffef0, #fff9b8 46%, #ffda63);
+  box-shadow:
+    0 0 9px #fffab8,
+    0 0 28px 6px #fff19a99;
+  opacity: clamp(0, calc(var(--light) * 3), 1);
+}
+.solar-disc::after {
+  content: "";
+  position: absolute;
+  inset: -210%;
+  background: radial-gradient(
+    closest-side,
+    #fff7b8b0,
+    #ffd25950 42%,
+    transparent
+  );
+  opacity: calc(1 - 0.6 * var(--noon));
+}
+.lunar-disc {
+  background: url("./alpine.webp") center bottom/100% auto no-repeat;
+  opacity: clamp(0, calc(1 - var(--light) * 3), 1);
+  mask-image:
+    radial-gradient(circle at 29.1% 31%, black 8%, transparent 19%),
+    linear-gradient(black, transparent 24%);
+}
+.sky-clouds {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  mask-image: url("./cirrus.webp");
+  mask-size: 50% 100%;
+  mask-repeat: repeat-x;
+  background: linear-gradient(#ffede2, #fff1db 33%, #fff4c3 76%, #fff);
+}
+.cirrus {
+  top: -7%;
+  height: 60%;
+  opacity: calc(0.14 + var(--light) * 0.42);
+}
+.wisp {
+  top: 27%;
+  height: 32%;
+  left: 0;
+  mask-position: 49% 0;
+  opacity: calc(0.11 + var(--light) * 0.32);
+  background: linear-gradient(#fffaf2, #e5e7fa 55%, #fff3c6);
+}
+.sky-flock {
+  opacity: calc(0.83 + var(--light) * 0.1);
+  transform: translate(46%, 27%);
+}
+.sky-bird {
+  position: absolute;
+  overflow: visible;
+  fill: #152a39;
+}
+.wing {
+  transform-origin: center 55%;
+  transform-box: view-box;
+}
+.panorama[data-muted="true"] .alpine {
+  filter: saturate(0.62) brightness(1.06);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .panorama[data-muted="false"] {
+    .alpine {
+      animation: first-light 0.85s ease-out;
+    }
+    .solar-path {
+      transition: transform 3s linear;
+    }
+    .day-glow,
+    .day-glow::before,
+    .sunlit-slope,
+    .lunar-disc {
+      transition: opacity 3s linear;
+    }
+    .cirrus {
+      animation: high-wind var(--drift) linear infinite;
+    }
+    .wisp {
+      animation: valley-wind var(--wind) linear infinite;
+    }
+    .sky-flock {
+      animation: glide 32s linear -12s infinite;
+    }
+    .wing {
+      animation: wing-beat var(--beat) ease-in-out var(--lag) infinite;
+    }
+  }
+}
+@keyframes first-light {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes high-wind {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes valley-wind {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes glide {
+  0% {
+    transform: translate(-7%, 34%);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(12%, 28%);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(25%, 31%);
+    opacity: 0.85;
+  }
+  46% {
+    transform: translate(51%, 21%);
+    opacity: 0.98;
+  }
+  66% {
+    transform: translate(76%, 16%);
+    opacity: 0.86;
+  }
+  86% {
+    transform: translate(102%, 21%);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate(120%, 12%);
+    opacity: 0;
+  }
+}
+@keyframes wing-beat {
+  0%,
+  100%,
+  58% {
+    transform: scaleY(0.48);
+  }
+  6%,
+  23%,
+  40% {
+    transform: scaleY(1);
+  }
+  14%,
+  31%,
+  48% {
+    transform: scaleY(-0.72);
+  }
+  75% {
+    transform: scaleY(0.34);
+  }
+}
+.panorama[data-paused] * {
+  animation-play-state: paused !important;
+}
+.hero:has(.panorama) {
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: var(--gap);
+}
+@container (width > 760px) {
+  .hero:has(.panorama) .greeting {
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 20px;
+    min-height: max(154px, 14.8cqw);
+    background: #fff0d5;
+    border-radius: inherit;
+  }
+  .hero .greeting:has(.panorama[data-scene="moon"]) {
+    background: #e4eafb;
+  }
+  .dark .hero:has(.panorama) .greeting {
+    background: #202937;
+  }
+  .hero:has(.panorama) .greeting h1 {
+    max-width: 36%;
+  }
+  .panorama {
+    position: absolute;
+    inset: 0 0 0 22%;
+    z-index: -1;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 2%,
+      rgba(0, 0, 0, 0.16) 10%,
+      black 26%
+    );
+  }
+}
+@container (min-width:1051px) {
+  .overview:has(.panorama) .clock {
+    max-height: none;
+    height: 100%;
+    align-self: stretch;
+  }
+}
+@container (760px < width <= 1050px) {
+  .hero:has(.panorama) .greeting {
+    min-height: clamp(152px, 18cqw, 205px);
+  }
+}
+@container (max-width:740px) {
+  .hero:has(.panorama) {
+    margin-bottom: 0;
+  }
+}
+@container (max-width:760px) {
+  .hero:has(.panorama) .greeting {
+    width: 100%;
+    padding: 0;
+    min-height: 0;
+  }
+  .hero:has(.panorama) .greeting h1 {
+    max-width: 100%;
+  }
+  .panorama {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    margin-top: 8px;
+    aspect-ratio: 3.25;
+    width: 100%;
+    max-height: 180px;
+    border-radius: 14px;
+    mask-image: none;
+  }
+  .hero:has(.panorama) {
+    border-radius: 0;
+    overflow: visible;
+  }
+}
+
+.night-stars,
+.cloud-bank,
+.precipitation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.night-stars {
+  opacity: var(--sparkle);
+}
+.night-stars i {
+  position: absolute;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 3px 1px #adcfff88;
+}
+.cloud-bank {
+  filter: brightness(calc(0.39 + 0.61 * var(--light)));
+  opacity: var(--cover);
+  background: linear-gradient(#576679f5, #a4afbcdb, #bbc4cbb0);
+}
+.alpine[data-weather] .sky-clouds {
+  opacity: calc(0.07 + (0.24 + 0.37 * var(--light)) * var(--cover));
+}
+.alpine[data-weather] .solar-path,
+.alpine[data-weather] .lunar-disc {
+  filter: opacity(calc(1 - var(--cover) * 0.94));
+}
+.alpine[data-weather] .sunlit-slope {
+  filter: saturate(calc(1 - var(--cover) * 0.63))
+    brightness(calc(1 - var(--cover) * 0.21));
+}
+.alpine[data-weather="Fog"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #c5d0dadd 65%, #9ca9bc80);
+}
+.alpine:is([data-weather="Rain"], [data-weather="Snow"], [data-weather="Fog"])
+  .sky-flock {
+  display: none;
+}
+.precipitation {
+  opacity: 0.48;
+  background: repeating-linear-gradient(
+    110deg,
+    transparent 0 8px,
+    #f8fcff99 8px 9px,
+    transparent 9px 17px
+  );
+  mask-image: url("./cirrus.webp");
+  mask-size: 530px 190px;
+}
+.alpine[data-weather="Snow"] .precipitation {
+  background:
+    radial-gradient(circle at 18% 27%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 76% 73%, white 1.2px, transparent 1.8px);
+  background-size: 48px 55px;
+  mask-image: none;
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.78);
+  }
+  38% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+  72% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+}
+@keyframes shower {
+  to {
+    background-position: -18.09px 0;
+  }
+}
+@keyframes flurry {
+  to {
+    background-position: 0 55px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .panorama[data-muted="false"] {
+    .night-stars i {
+      animation-name: glimmer;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+    [data-weather="Rain"] .precipitation {
+      animation: shower 0.33s linear infinite;
+    }
+    [data-weather="Snow"] .precipitation {
+      animation: flurry 4.2s linear infinite;
+    }
+  }
+}
+.local-sky {
+  padding: 12px;
+  background: var(--soft);
+  display: grid;
+  gap: 10px;
+  border-radius: 14px;
+}
+.local-sky b,
+.solar-times > div,
+.solar-times {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.solar-times {
+  width: 100%;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.solar-times time {
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.solar-times small {
+  display: block;
+  margin: 0;
+  font-size: 0.8rem;
+}
+.local-sky small {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.local-sky a {
+  color: inherit;
+  text-decoration: underline;
+}
+.local-sky form {
+  margin-top: 10px;
+  display: grid;
+  gap: 9px;
+}
+.local-sky input[type="number"] {
+  width: 100%;
+}
+.clock .solar-times small {
+  color: #dfe4e8;
+}
+.clock .solar-times svg {
+  color: #ffc484;
+  flex-shrink: 0;
+}
+@container (max-width:1050px) {
+  .clock .solar-times {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+
+.env
+.env.*
+*.pem
+*.key
+*.mp4
+*.webm
+*.zip
+playwright-report/
+test-results/
+
+.vercel/

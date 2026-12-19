@@ -1,0 +1,179 @@
+.flip,
+.flip i {
+  font-style: normal;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.flip {
+  --face: color-mix(in srgb, currentColor 8%, var(--paper));
+  --seam: color-mix(in srgb, currentColor 22%, transparent);
+  --panel: linear-gradient(180deg, #ffffff06 0 49%, #00000009 51%), var(--face);
+  display: inline-block;
+  line-height: 1.27;
+  vertical-align: middle;
+}
+.flap,
+.ticks {
+  display: inline-block;
+  position: relative;
+  text-align: center;
+}
+.flap {
+  perspective:4em;
+  width: 0.74em;
+  margin-inline: 0.024em;
+  background: var(--panel);
+  border-radius: 0.115em;
+  box-shadow:
+    inset 0 1px 0 #ffffff15,
+    0 1px 1px #090f151c;
+}
+.flap::after {
+  z-index:1;
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--seam);
+  transform: translateY(-50%);
+}
+.ticks {
+  width: 0.34em;
+}
+.leaves {display:none;border-radius:inherit}
+.leaves::before,
+.leaves::after {
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  border-radius: inherit;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .leaves {
+    display: contents;
+  }
+  :root:not(.still) .flap[data-prev]::before {
+    content:attr(data-prev);
+    background:var(--panel);
+    position:absolute;inset:0;
+    border-radius:inherit;
+    clip-path: inset(50% 0 0);
+    animation:hold-lower .43s step-end both;
+  }
+  :root:not(.still) .leaves::before {
+    content: attr(data-old);
+    animation: fold-away 0.19s ease-in both;
+  }
+  :root:not(.still) .leaves::after {
+    content: attr(data-next);
+    clip-path: inset(50% 0 0);
+    animation: fold-in 0.24s 0.19s ease-out both;
+  }
+}
+@keyframes hold-lower {to{visibility:hidden}}
+@keyframes fold-away {
+  0% {
+    clip-path: inset(0);
+    transform: rotateX(0deg);
+  }
+  1% {
+    clip-path: inset(0 0 50%);
+  }
+  100% {
+    clip-path: inset(0 0 50%);
+    transform: rotateX(-90deg);
+    filter: brightness(0.72);
+  }
+}
+@keyframes fold-in {
+  from {
+    transform: rotateX(90deg);
+    filter: brightness(0.72);
+  }
+  to {
+    transform: rotateX(0);
+    filter: brightness(1);
+  }
+}
+.clock .clock-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.16em;
+  width: 100%;
+}
+.clock .flip {
+  --face: #3b4248;
+  --seam: #0a111999;
+}
+.clock .period {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.29em;
+  font-weight: 600;
+}
+.clock .period .flip {
+  font-size: 1.54em;
+}
+.overview .clock > .clock-readout:nth-child(2) {
+  font-size: clamp(24px, 3.48cqw, 58px);
+}
+.clock .clock-readout .period {
+  letter-spacing: 0.04em;
+}
+.focus strong:has(.flip) {
+  font-size: clamp(17px, 1.56cqw, 25px);
+}
+.focus:has(.round) strong .flip {
+  font-size: min(1em, 5.7cqw);
+}
+.lab .dial strong .flip {
+  font-size: min(1em, 30px);
+}
+.lab .dial strong .flip.long {
+  font-size: min(0.74em, 20px);
+}
+.lab .dial > div {
+  width: 100%;
+}
+.count .flip {
+  font-size: 0.83em;
+}
+.count .flap {
+  margin-inline: 0;
+}
+@container (760px <= width <= 1050px) {
+  .overview .clock > .clock-readout:nth-child(2) {
+    font-size: 4cqw;
+  }
+}
+@container (max-width:740px) {
+  .overview .clock > .clock-readout:nth-child(2) {
+    font-size: clamp(16px, 6.5cqw, 21px);
+    width: auto;
+    flex-shrink: 0;
+  }
+  .clock .flip {
+    --face: color-mix(in srgb, currentColor 8%, var(--paper));
+    --seam: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .clock .period {
+    font-size: 0.61em;
+    flex-direction: row-reverse;
+    gap: 4px;
+  }
+  .clock .period .flip {
+    font-size: 1.28em;
+  }
+  .focus:has(.round) strong .flip {
+    font-size: 1em;
+  }
+}
