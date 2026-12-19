@@ -3,7 +3,7 @@
 
 Students often have a timetable but little evidence about how they spent the last seven days. Last Bench connects completed sessions, planned work, self-rated confidence and study goals in one browser workspace. It works without an account or remote database.
 
-**[Open LAST BENCH](https://last-bench-studysprint-iaib26.creamlabel3.chatgpt.site/)** · [Source ZIP](https://github.com/Anujkrr/-Last-bench-planner-/archive/refs/heads/main.zip) · [Release checks](docs/QA.md)
+**[Open LAST BENCH](https://last-bench-planner.vercel.app/)** · [GitHub repository](https://github.com/Anujkrr/last-bench-planner) · [Source ZIP](https://github.com/Anujkrr/last-bench-planner/archive/refs/heads/main.zip) · [Release checks](docs/QA.md)
 
 ## Try the six features
 
@@ -42,7 +42,7 @@ Use **Explore demo** for separate fictional records anchored to your current day
 
 ## Deploy on Vercel
 
-Use [Import Git Repository](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FAnujkrr%2F-Last-bench-planner-) with the repository root and the production branch set to `main`. Choose the Vite preset and Node.js 24. The checked-in [configuration](vercel.json) installs the locked dependencies with `npm ci`, runs the Node tests before building, and publishes only `dist/`. No API keys are required. When Git integration is enabled, pushing to `main` triggers a production build. A failing test stops that build. Review the deployment status before sharing its production URL.
+Use [Import Git Repository](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FAnujkrr%2Flast-bench-planner) with the repository root and the production branch set to `main`. Choose the Vite preset and Node.js 24. The checked-in [configuration](vercel.json) installs the locked dependencies with `npm ci`, runs the Node tests before building, and publishes only `dist/`. No API keys are required. When Git integration is enabled, pushing to `main` triggers a production build. A failing test stops that build. Review the deployment status before sharing its production URL.
 
 Study history belongs to each site's browser storage. When switching hostnames, export the original profile first. On the new site, open Settings and import the JSON into an empty profile. Import replaces data in the selected workspace.
 
