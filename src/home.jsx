@@ -299,6 +299,82 @@ export function Home({ classic = false }) {
     <Weak />,
     <Chart confidence />,
   ];
+  const countdown = (
+    <Panel title="Goal countdown" icon={Hourglass} cls="goalclock">
+      {g ? (
+        <button onClick={() => show("detail", g)}>
+          <b>{g.name}</b>
+          <Countdown g={g} />
+        </button>
+      ) : (
+        <>
+          <small>{t("Set a date to work towards.")}</small>
+          <Btn className="text" icon={Plus} onClick={() => show("goal")}>
+            {t("New goal")}
+          </Btn>
+        </>
+      )}
+    </Panel>
+  );
+  const { touring } = useApp();
+  if (!classic && !touring)
+    return (
+      <div className="todayView">
+        <div className="welcomeLine split">
+          <h1>
+            {t(
+              h < 12
+                ? "Good morning,"
+                : h < 17
+                  ? "Good afternoon,"
+                  : "Good evening,",
+            )}{" "}
+            {p.name ? p.name + "!" : t("Last Bencher!")}
+          </h1>
+          <div className="actions">
+            <Btn className="primary" icon={Plus} onClick={() => show("entry")}>
+              {t("Log study")}
+            </Btn>
+            <Btn className="outline" onClick={changeDemo}>
+              {t(demo ? "Exit demo" : "Explore demo")}
+            </Btn>
+          </div>
+        </div>
+        <div className="startGrid">
+          <div className="vista">
+            {p.atmos !== "Off" && <LivingSky mode={p.atmos} />}
+            <Next brief />
+          </div>
+          <Daily brief />
+        </div>
+        <div className="overview todayStats">
+          <Clock />
+          {countdown}
+          <Weekly />
+        </div>
+        <div className="studyGrid">
+          <div className="stack">
+            <Alerts compact />
+            <Lab mini />
+            {s.all.length > 0 && <Weak />}
+          </div>
+          <div className="stack">
+            <Recent />
+            <div className="actions shortcuts">
+              {["Habit tracker", "Study room", "Journey", "Day dial"].map(
+                (k) => (
+                  <Btn key={k} className="outline" onClick={() => go(k)}>
+                    {t(k)}
+                  </Btn>
+                ),
+              )}
+              <Btn onClick={() => show("profile")}>{t("Study profile")}</Btn>
+            </div>
+            {s.all.length > 0 && <Subjects />}
+          </div>
+        </div>
+      </div>
+    );
   return (
     <>
       <div
@@ -339,21 +415,7 @@ export function Home({ classic = false }) {
         <Clock />
         <div className="metrics">
           <Lab mini />
-          <Panel title="Goal countdown" icon={Hourglass} cls="goalclock">
-            {g ? (
-              <button onClick={() => show("detail", g)}>
-                <b>{g.name}</b>
-                <Countdown g={g} />
-              </button>
-            ) : (
-              <>
-                <small>{t("Set a date to work towards.")}</small>
-                <Btn className="text" icon={Plus} onClick={() => show("goal")}>
-                  {t("New goal")}
-                </Btn>
-              </>
-            )}
-          </Panel>
+          {countdown}
           <Weekly />
           <Panel title="Confidence" icon={ChartColumnIncreasing} cls="conf">
             <b>

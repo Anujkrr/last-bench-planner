@@ -225,7 +225,7 @@ export function PlanForm({ item = {} }) {
           if (item.id && (item.date !== f.date || item.time !== start))
             x.skipped = false;
           delete x.end;
-          if (item.duration !== x.duration) x.left = 0;
+          if (length(item) !== x.duration) x.left = 0;
           const error = blockError(db.plans, x);
           if (error) return set(error);
           if (save({ ...db, plans: upsert(db.plans, x) }, "Plan saved"))
@@ -289,9 +289,15 @@ export function PlanForm({ item = {} }) {
             {t("End time")}
             <input
               type="time"
-              value={end <= 1440 ? clock(end % 1440) : ""}
+              value={
+                start && duration > 0 && end <= 1440 ? clock(end % 1440) : ""
+              }
               onChange={(e) =>
-                dur((mins(e.target.value) || 1440) - mins(start))
+                dur(
+                  e.target.value && start
+                    ? (mins(e.target.value) || 1440) - mins(start)
+                    : "",
+                )
               }
             />
           </label>
@@ -501,6 +507,7 @@ export function PlanRow({ x }) {
                       show("plan", {
                         ...x,
                         id: "",
+                        left: 0,
                         done: false,
                         partial: false,
                         skipped: false,
@@ -528,7 +535,7 @@ export function PlanRow({ x }) {
           label={t(x.done ? "Reopen" : "Mark complete")}
           aria-pressed={!!x.done}
           onClick={() =>
-            patch({ done: !x.done, partial: false, skipped: false })
+            patch({ done: !x.done, partial: false, skipped: false, left: 0 })
           }
         />
         <Btn icon={Pencil} label={t("Edit")} onClick={() => show("plan", x)} />
@@ -541,12 +548,66 @@ export function PlanRow({ x }) {
     </article>
   );
 }
-export function Daily({ all = false }) {
+export function Daily({ all = false, brief = false }) {
   const { db, p, s, t, today, show, go } = useApp(),
     [mode, choose] = useState("Today");
   const plans = [...db.plans].sort(orderDate),
     list = plans.filter((x) => x.date === today);
-  const missed = plans.filter((x) => overdue(x, today));
+  const missed = plans.filter((x) => overdue(x, today, db.timer));
+  if (brief)
+    return (
+      <Panel
+        title="Today’s plan"
+        cls="agenda"
+        icon={CalendarCheck}
+        extra={
+          <Btn icon={Plus} className="outline" onClick={() => show("plan")}>
+            {t("Plan study")}
+          </Btn>
+        }
+      >
+        <small>
+          {fmt(windowFor(p, today).budget)} {t("Available")} ·{" "}
+          {fmt(workload(list.filter((x) => !x.skipped)))} {t("Planned")}
+        </small>
+        {list.length ? (
+          <div className="agendaRows">
+            {[...list.filter(active), ...list.filter((x) => !active(x))]
+              .slice(0, 3)
+              .map((x) => (
+                <Btn key={x.id} onClick={() => show("plan", x)}>
+                  <time>{x.time}</time>
+                  <span />
+                  <div>
+                    {x.name}
+                    <small>
+                      {fmt(length(x))}
+                      {!active(x) &&
+                        " · " + t(x.done ? "Completed" : "Skipped")}
+                    </small>
+                  </div>
+                </Btn>
+              ))}
+          </div>
+        ) : (
+          <p>{t("No tasks here. Add a study block or build a timetable.")}</p>
+        )}
+        <div className="actions">
+          <Btn className="text" onClick={() => show("build")}>
+            {t("Build timetable")}
+          </Btn>
+          {missed.length > 0 && (
+            <Btn onClick={() => show("recover")} label={t("Recovery mode")}>
+              {t("Recovery mode")} ({missed.length})
+            </Btn>
+          )}
+          <Btn icon={ArrowRight} onClick={() => go("Timetable")}>
+            {t("View all")}
+          </Btn>
+        </div>
+      </Panel>
+    );
+
   const rows =
     mode === "Today"
       ? list
@@ -668,7 +729,13 @@ export function Builder({ recover = false }) {
         x.date >= shift(today, +n) ||
         mins(x.time) < start ||
         mins(x.time) + length(x) > end ||
-        workload(placed) > windowFor(p, x.date).budget ||
+        workload(placed) -
+          workload(other) +
+          Math.max(
+            workload(other),
+            Math.ceil(sum(db.sessions.filter((y) => y.date === x.date))),
+          ) >
+          windowFor(p, x.date).budget ||
         workload(placed) - workload(other) > budget
       )
         return set("Check your study window, weekdays and holidays.");
@@ -825,17 +892,33 @@ export function Builder({ recover = false }) {
     </Dialog>
   );
 }
-export function Next() {
+export function Next({ brief = false }) {
   const ctx = useApp(),
     { db, p, t, today, show, go, pref } = ctx;
   const [time, duration] = useState(30),
     [energy, select] = useState("Normal"),
     [i, idx] = useState(0);
+  const [tuning, tune] = useState(false);
   let choices = recommend(db, today, +time, energy),
     x = choices[i % choices.length];
   return (
-    <Panel icon={Compass} title="What should I study now?" cls="next">
-      {choices.length > 0 && (
+    <Panel
+      icon={Compass}
+      title="What should I study now?"
+      cls="next"
+      extra={
+        brief && choices.length > 0 ? (
+          <Btn
+            className="tune"
+            aria-expanded={tuning}
+            onClick={() => tune(!tuning)}
+          >
+            {time}m · {t(energy)} {tuning ? "−" : "+"}
+          </Btn>
+        ) : null
+      }
+    >
+      {(!brief || tuning) && choices.length > 0 && (
         <div className="actions">
           {[15, 30, 45, 60].map((v) => (
             <Btn
@@ -880,9 +963,17 @@ export function Next() {
         <>
           <div className="recommend">
             <small>
-              {t(x.title)} · {fmt(x.duration)}
+              {brief && x.title === (x.topic || x.chapter || x.subject)
+                ? null
+                : t(x.title) + " · "}
+              {fmt(x.duration)}
             </small>
-            <h2>{label(x)}</h2>
+            <h2>{brief ? x.topic || x.chapter || x.subject : label(x)}</h2>
+            {brief && (x.topic || x.chapter) && (
+              <b>
+                {[x.subject, x.topic && x.chapter].filter(Boolean).join(" · ")}
+              </b>
+            )}
             {x.criteria && <p>{x.criteria}</p>}
             <p>{x.why.map((w) => t(w)).join(" · ")}</p>
           </div>

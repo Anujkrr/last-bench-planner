@@ -47,6 +47,10 @@ export async function setup(width = 1366, height = 820) {
         Stopwatch: "Focus",
         Dashboard: "Progress",
         Timetable: "Planner",
+        "Day dial": "Planner",
+        "Study room": "Focus",
+        "Habit tracker": "Progress",
+        Journey: "Syllabus",
         Tests: "Progress",
         "Mistake notebook": "Syllabus",
       }[name];

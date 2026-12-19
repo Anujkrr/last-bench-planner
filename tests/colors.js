@@ -18,7 +18,7 @@ for (const [width, height] of [
     const checkColor = async (value) => {
       await p.waitForFunction(
         (expected) =>
-          getComputedStyle(document.querySelector(".greeting .primary"))
+          getComputedStyle(document.querySelector(".welcomeLine .primary"))
             .backgroundColor === expected,
         value,
       );

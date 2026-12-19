@@ -3,6 +3,21 @@ export function sample(today = iso()) {
   const d = fresh();
   d.target = 30;
   d.demo = true;
+  d.habits.forEach((h, i) => {
+    // Deterministic, fictional history for the demo heatmap only.
+    for (let j = 0; j < 365; j++) {
+      const day = shift(today, -j);
+      const score =
+        (j * 37 + Math.floor(j / 7) * 11 + i * 29 + j * j * (i + 1)) % 101;
+      const done =
+        i === 2
+          ? [1, 3, 5].includes(date(day).getDay()) && (j < 14 || score < 79)
+          : j < 6
+            ? j !== (i ? 0 : 5)
+            : score < (i ? 62 : 77);
+      if (done) h.dates.push(day);
+    }
+  });
   d.goals = ["JEE Main Revision", "Physics · Mechanics", "Maths Practice"].map(
     (name, i) => ({
       id: "goal" + i,
@@ -40,7 +55,32 @@ export function sample(today = iso()) {
       });
     }
   });
+  d.syllabus = [
+    "Electric charges",
+    "Current electricity",
+    "Magnetism",
+    "Ray optics",
+    "Wave optics",
+  ].map((chapter, i) => ({
+    id: "unit-" + i,
+    exam: "Class 12",
+    subject: "Physics",
+    chapter,
+    topic: "",
+    hours: 2,
+    activity: "Theory",
+    stage: i < 2 ? "Completed" : i === 2 ? "Learning" : "Not started",
+  }));
   d.plans = [
+    ...["Ray optics", "Electrochemistry", "Integrals"].map((name, i) => ({
+      name,
+      id: "block-" + i,
+      subject: ["Physics", "Chemistry", "Maths"][i],
+      chapter: name,
+      date: today,
+      duration: [20, 25, 30][i],
+      time: ["09:30", "09:55", "10:25"][i],
+    })),
     { id: "p", date: shift(today, 2), name: "Revise calculus", time: "10:00" },
   ];
   return d;

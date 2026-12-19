@@ -24,8 +24,9 @@ export const length = (x) => x.duration || 30;
 export const orderDate = (a, b) =>
   a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || "");
 export const active = (x) => !x.done && !x.skipped;
-export const overdue = (x, today) =>
+export const overdue = (x, today, timer = null) =>
   active(x) &&
+  (!timer?.planId || x.id !== timer.planId) &&
   (x.date < today ||
     (x.deadline && x.deadline < today) ||
     (x.date === today &&
@@ -363,8 +364,8 @@ export function recommend(db, today, time, energy) {
     if (x.date <= today)
       add(
         { ...x, planId: x.id },
-        overdue(x, today) ? "Missed" : "Today’s plan",
-        overdue(x, today) ? 50 : 44,
+        overdue(x, today, db.timer) ? "Missed" : "Today’s plan",
+        overdue(x, today, db.timer) ? 50 : 44,
       );
   for (const x of db.mistakes.filter((x) => !x.resolved))
     add({ ...x, type: "Practice", criteria: x.question }, "Open mistake", 35);
@@ -478,7 +479,7 @@ export function checkAcademic(db, local) {
   if (db.demo !== undefined && typeof db.demo !== "boolean") throw Error();
   if (
     !validSteps(intervals(p)) ||
-    (p.begin &&
+    ((p.begin != null || p.finish != null) &&
       (!timeOK(p.begin) || !timeOK(p.finish) || p.begin >= p.finish)) ||
     (p.daily != null &&
       (!Number.isInteger(p.daily) || p.daily < 1 || p.daily > 1440)) ||
@@ -563,8 +564,8 @@ export function checkAcademic(db, local) {
           (x.duration != null &&
             (!Number.isInteger(x.duration) ||
               x.duration < 1 ||
-              x.duration > 1440 ||
-              (!local && blockError([], x)))))
+              x.duration > 1440)) ||
+          (!local && blockError([], x)))
       )
         throw Error();
     }

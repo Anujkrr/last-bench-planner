@@ -101,7 +101,7 @@ export function Insights({ compact = false }) {
       "Mark revised",
       () => go("Revision"),
     );
-  const missed = db.plans.filter((x) => overdue(x, today)),
+  const missed = db.plans.filter((x) => overdue(x, today, db.timer)),
     todayPlan = db.plans.filter((x) => x.date === today && !x.skipped);
   if (missed.length)
     add(

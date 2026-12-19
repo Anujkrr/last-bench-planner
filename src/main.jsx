@@ -66,11 +66,22 @@ import { Review } from "./insights";
 import { Analysis } from "./home";
 import "./study.css";
 import "./panorama.css";
+import { Tracker, HabitForm } from "./Tracker";
+import { JourneyMap, StudyRoom, DayDial } from "./Scenes";
+import { LivingSky } from "./LivingSky";
+import "./update.css";
 const sections = {
-  Calendar: ["Calendar", "Timetable", "Alarms"],
-  Syllabus: ["Syllabus", "Tree", "Mistake notebook"],
-  Focus: ["Focus", "History"],
-  Progress: ["Progress", "Tests", "History", "Weekly review", "Dashboard"],
+  Calendar: ["Calendar", "Timetable", "Day dial", "Alarms"],
+  Syllabus: ["Syllabus", "Journey", "Tree", "Mistake notebook"],
+  Focus: ["Focus", "Study room", "History"],
+  Progress: [
+    "Progress",
+    "Habit tracker",
+    "Tests",
+    "History",
+    "Weekly review",
+    "Dashboard",
+  ],
   Workspace: ["Workspace", "Dashboard"],
 };
 const title = (n) =>
@@ -339,7 +350,8 @@ function App() {
           !expanded &&
           !p.hideBot &&
           !db.timer &&
-          page !== "Focus" && <TourBot Surface={Surface} small={small} />}
+          page !== "Focus" &&
+          page !== "Study room" && <TourBot Surface={Surface} small={small} />}
         <Reminders key={String(demo)} />
         {toast && (
           <div className="toast" role="status">
@@ -415,7 +427,11 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
     <div
       className={
         "shell " +
-        (!touring && !p.hideBot && !db.timer && page !== "Focus"
+        (!touring &&
+        !p.hideBot &&
+        !db.timer &&
+        page !== "Focus" &&
+        page !== "Study room"
           ? "reserved "
           : "") +
         (settings ? "withSettings " : "") +
@@ -437,7 +453,7 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
             BENCH<sup>®</sup>
           </b>
           <p>{t("The Academic Operating System for Students.")}</p>
-          <small>v2.0 &nbsp; / &nbsp; Browser OS</small>
+          <small>v2.1.1 &nbsp; / &nbsp; Browser OS</small>
         </div>
         <Btn
           className="collapse"
@@ -576,7 +592,14 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
           <Home classic={classic} />
         ) : (
           <div className="page">
-            <h1>{t(title(section))}</h1>
+            {section === "Progress" && p.atmos !== "Off" ? (
+              <div className="progressSky">
+                <LivingSky mode={p.atmos} />
+                <h1>{t(title(section))}</h1>
+              </div>
+            ) : (
+              <h1>{t(title(section))}</h1>
+            )}
             {sections[section] && (
               <div className="actions tabs">
                 {sections[section].map((n) => (
@@ -586,7 +609,15 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
                 ))}
               </div>
             )}
-            {page === "Timetable" ? (
+            {page === "Habit tracker" ? (
+              <Tracker key={String(demo)} />
+            ) : page === "Journey" ? (
+              <JourneyMap />
+            ) : page === "Study room" ? (
+              <StudyRoom />
+            ) : page === "Day dial" ? (
+              <DayDial />
+            ) : page === "Timetable" ? (
               <Daily all />
             ) : page === "Syllabus" ? (
               <Syllabus />
@@ -633,6 +664,7 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
           <Settings />
         </>
       )}
+      {kind === "habit" && <HabitForm item={item} />}
       {kind === "entry" && <Entry item={item} timer={!!item?.fromTimer} />}
       {kind === "weekly" && <WeeklyForm />}
       {kind === "new" && (
@@ -644,6 +676,7 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
               ["goal", "New goal", Flag],
               ["weekly", "Weekly target", Target],
               ["focus", "Focus session", Timer],
+              ["habit", "Add habit", CalendarCheck],
             ].map(([k, v, I]) => (
               <Btn key={k} icon={I} onClick={() => show(k)}>
                 {t(v)}
@@ -686,9 +719,12 @@ function Surface({ item, expanded, small, collapse, expand, find, search }) {
           <Lab />
         </Dialog>
       )}
-      {!touring && !kind && page !== "Focus" && !classic && !!db.timer && (
-        <Lab floating />
-      )}
+      {!touring &&
+        !kind &&
+        page !== "Focus" &&
+        page !== "Study room" &&
+        !classic &&
+        !!db.timer && <Lab floating />}
     </div>
   );
 }

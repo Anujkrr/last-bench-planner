@@ -1,5 +1,23 @@
 # StudySprint release verification
 
+## 2.1.1 verification · 19 December 2026
+
+The release uses fictional data. The 33 Node checks include eight new regression cases in [release.test.js](../tests/release.test.js). They cover active timers, imported plans near midnight, inconsistent backups, subsecond completion, touching and overlapping blocks, remaining study capacity, subject/date filters, and translated custom names.
+
+Manual Chrome preview checks included the following flows.
+
+- Set a 10-hour target. Reject a blank subject, zero minutes, a future date, and missing confidence. Save 60 minutes three days ago, 120 minutes six days ago, and 100 minutes seven days ago. History shows 4h 40m while the seven-day total shows 3h and 30%.
+- Check the inactivity alert and shortfall. Reverse the date filters, then use matching dates. Rename the only session for a selected subject, verify the obsolete filter clears, then delete that entry and check the weekly total.
+- Save a plan at 07:30 for 30 minutes, reject an overlapping 07:45 start, and accept 08:00. Preview recovery, apply and undo.
+- Run the study room stopwatch across reload, pause, resume, stop and save. Confirm 11s in the yearly heatmap and a 7h 59m 49s shortfall after the other edits.
+- Reject a duplicate habit, create a weekly habit, mark it and verify persistence. Export JSON, change the target to 12 hours and restore the original backup. Check the 10-hour target, 11s session and weekly check-in.
+- Inspect 320 and 990 CSS pixel layouts across the main views, including the day dial, study room, journey and habit tracker. Recheck compact weekday labels and timer mode buttons. The year grid scrolls horizontally inside its own panel. Check Hindi labels and switch back to English.
+
+The historic checks below describe the previous release. The full automated Playwright matrix and physical Safari devices were not rerun for this patch.
+
+
+## Earlier release · 18 December 2026
+
 Tested on 18 December 2026 with fictional records. Local production builds used Node 24.22.3, npm 11.19.1, Playwright, Linux Chromium 156 and Playwright WebKit. The main browser fixture fixes the clock at 16:27 IST on 13 March 2026. CSS viewport emulation does not certify physical phones or installed Safari.
 
 ## Mandatory checks

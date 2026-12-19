@@ -171,6 +171,7 @@ export function Entry({ item = {}, timer = false }) {
         ...item,
         milestone: "",
         ...v,
+        subject: v.subject.trim(),
         minutes: precise ? item.ms / 60000 : Number(v.minutes),
         confidence: rate,
         id: item.id || uid(),
@@ -454,7 +455,14 @@ export function Entry({ item = {}, timer = false }) {
         {timer && (
           <>
             <label className="inline">
-              <input type="checkbox" name="takeBreak" />
+              <input
+                type="checkbox"
+                name="takeBreak"
+                onChange={(e) => {
+                  if (!e.target.checked)
+                    e.target.form.longBreak.checked = false;
+                }}
+              />
               {t("Remind me after a 5-minute break")}
             </label>
             <label className="inline">
@@ -547,7 +555,13 @@ export function History({ search = false }) {
   const { s, show, t } = useApp(),
     [f, set] = useState({}),
     [limit, more] = useState(80),
-    rows = filter(s.all, f);
+    chosen =
+      s.subjects.find((x) => x.key === norm(f.subject || ""))?.name || "",
+    rows = filter(s.all, { ...f, subject: chosen });
+  useEffect(() => {
+    if (f.subject && f.subject !== chosen)
+      set((old) => ({ ...old, subject: chosen }));
+  }, [chosen, f.subject]);
   const prop = (k) => ({
     value: f[k] || "",
     onChange: (e) => set({ ...f, [k]: e.target.value }),
@@ -574,7 +588,7 @@ export function History({ search = false }) {
         </label>
         <label>
           {t("Subject")}
-          <select {...prop("subject")}>
+          <select {...prop("subject")} value={chosen}>
             <option value="">{t("All subjects")}</option>
             {s.subjects.map((x) => (
               <option key={x.key}>{x.name}</option>
@@ -592,6 +606,11 @@ export function History({ search = false }) {
         </Btn>
       </div>
       <p>
+        {f.start && f.end && f.start > f.end && (
+          <span className="error" role="alert">
+            {t("End date must be on or after start date.")}{" "}
+          </span>
+        )}
         {rows.length} {t(rows.length === 1 ? "result" : "results")} ·{" "}
         {fmt(sum(rows))}
       </p>

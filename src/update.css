@@ -1,0 +1,766 @@
+/* Today */
+.welcomeLine,
+.tracker .split,
+.vista .head,
+.agenda .head {
+  flex-wrap: wrap;
+}
+.welcomeLine {
+  margin: 18px 0;
+}
+.welcomeLine h1 {
+  font-size: clamp(1.7rem, 3.1cqw, 2.7rem);
+  letter-spacing: -0.055em;
+}
+.welcomeLine button,
+.tracker > .split > .primary {
+  border-radius: 24px;
+  padding-inline: 17px;
+}
+.startGrid,
+.todayStats,
+.trail,
+.dialView {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+}
+.vista,
+.progressSky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+}
+.vista:has(.panorama),
+.progressSky:has(.panorama) {
+  --mist: #fff2d8;
+  background: var(--mist);
+}
+:is(.vista, .progressSky):has([data-scene="moon"]) {
+  --mist: #e4eafb;
+}
+.dark :is(.vista, .progressSky):has(.panorama) {
+  --mist: #17202a;
+}
+:is(.vista, .progressSky) .panorama {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  mask-image: linear-gradient(90deg, transparent, #0003 21%, #000 78%);
+}
+.vista .alpine {
+  left: 66%;
+  translate: -70% 0;
+  width: max(107%, 408cqh);
+}
+.vista .next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(20px, 2.5cqw, 36px);
+  min-height: clamp(270px, 26cqw, 370px);
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  gap: 12px;
+}
+.vista .next .head {
+  margin: 0;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.vista .next .head h3 {
+  font-size: 1.06rem;
+}
+.vista .next .recommend {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.vista .recommend h2 {
+  font-size: clamp(2rem, 4.5cqw, 4.25rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.vista .next p {
+  color: inherit;
+  margin: 4px 0;
+  max-width: 32ch;
+  font-weight: 500;
+}
+.vista .next > p {
+  font-size: 1.23rem;
+  line-height: 1.42;
+  max-width: 26ch;
+}
+.vista .next .actions button:not(.primary),
+.vista .tune {
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  border-radius: 22px;
+  font-size: 0.86rem;
+}
+.vista .actions button:hover,
+.vista .tune:hover {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.vista .primary {
+  border-radius: 24px;
+  padding: 11px 18px;
+}
+.vista .primary svg {
+  fill: currentColor;
+  width: 16px;
+}
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(16px, 1.7cqw, 24px);
+}
+.agenda .head {
+  margin: 0;
+}
+.agenda > p {
+  margin: auto 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.agenda > .actions {
+  margin-top: auto;
+}
+.agendaRows button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  width: 100%;
+  padding: 8px;
+}
+.agendaRows time {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.agendaRows span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  flex: none;
+  position: relative;
+}
+.agendaRows button:not(:last-child) span:after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 2px;
+  height: 41px;
+  border-left: 1px dashed var(--accent);
+}
+.agendaRows small,
+.trailRow small {
+  display: block;
+  font-weight: 450;
+  margin-top: 4px;
+}
+.overview.todayStats {
+  grid-template-columns: 1fr 1fr 1.15fr;
+  margin-top: var(--gap);
+}
+.todayStats > .clock {
+  grid-area: auto;
+  height: auto;
+  max-height: none;
+  align-self: stretch;
+  min-height: 156px;
+  padding-block: 14px;
+}
+.todayStats .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(14px, 1.65cqw, 26px);
+}
+.todayStats .head {
+  margin: 0;
+}
+.todayStats .count,
+.todayStats .weekly strong {
+  font-size: clamp(1.65rem, 2.6cqw, 2.6rem);
+  letter-spacing: -0.045em;
+}
+.todayStats .weekly progress {
+  height: 12px;
+}
+.todayView .studyGrid {
+  align-items: start;
+}
+.todayView .stack {
+  align-content: start;
+}
+.todayView .shortcuts {
+  gap: 5px;
+}
+.todayView .shortcuts button {
+  font-size: 0.88rem;
+}
+.progressSky {
+  padding: clamp(15px, 2cqw, 30px);
+}
+.progressSky .alpine {
+  left: 62%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.progressSky h1 {
+  font-size: clamp(2rem, 3.4cqw, 3rem);
+  letter-spacing: -0.05em;
+}
+.page:has(.progressSky) {
+  padding-top: 12px;
+}
+.page:has(.progressSky) .tabs {
+  border-bottom: 1px solid var(--line);
+}
+.page:has(.progressSky) .tabs button {
+  border-radius: 0;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.page:has(.progressSky) .tabs [aria-pressed="true"] {
+  background: none;
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+/* Routines */
+.tracker,
+.habitCards,
+.habitForm {
+  display: grid;
+  gap: var(--gap);
+}
+.habitCards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.habitCard,
+.yearMap {
+  background: linear-gradient(125deg, #27282b, #1e1f21);
+  color: #fafafa;
+  border-radius: 18px;
+  padding: clamp(14px, 1.6cqw, 22px);
+  --muted: #c9cbd1;
+  --ink: #fafafa;
+  --soft: #38393c;
+  --accent: var(--tint);
+  --paper: #28292b;
+  color-scheme: dark;
+}
+.habitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.habitCard > .split {
+  flex-wrap: nowrap;
+}
+.habitCard h3,
+.yearMap h3 {
+  font-size: 1.24rem;
+  letter-spacing: -0.035em;
+}
+.habitCard h3 svg,
+.yearMap h3 svg {
+  color: var(--tint);
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.habitStatus,
+.habitFoot,
+.heatFoot div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.habitStatus {
+  justify-content: space-between;
+  color: var(--tint);
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.habitStatus .doneToday {
+  color: white;
+  border: 1px solid #ffffff26;
+  padding: 7px 11px;
+  gap: 6px;
+}
+.doneToday span {
+  border: 1px solid #999;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+}
+.doneToday[aria-pressed="true"] span {
+  background: var(--tint);
+  color: #1b2329;
+  border: none;
+}
+.doneToday svg,
+.habitDays .tile svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+.habitDays {
+  display: grid;
+  grid-template-columns: 3.3rem repeat(7, 1fr);
+  align-items: center;
+  gap: clamp(3px, 0.38cqw, 6px);
+  margin-block: auto 0;
+}
+.habitDays small {
+  font-size: 0.79rem;
+  text-align: center;
+  font-weight: 500;
+}
+.habitDays small:nth-child(8n + 1) {
+  text-align: left;
+}
+.tracker .tile,
+.later {
+  --level: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: #ffffff0c;
+  box-shadow: none;
+}
+.tracker .habitDays .tile {
+  width: 100%;
+  min-height: 24px;
+  color: var(--tint);
+}
+.tracker .tile[aria-pressed="true"],
+.tracker .heatLayout .tile:focus-visible {
+  background: color-mix(in srgb, var(--tint) 21%, #292a2b);
+}
+.tracker .tile i {
+  width: 45%;
+  aspect-ratio: 1;
+  background: var(--tint);
+  border-radius: 18%;
+  opacity: var(--level);
+}
+.tracker .tile:disabled,
+.later {
+  opacity: 0.3;
+}
+.tracker .tile:is(:enabled:hover, [aria-current="date"]),
+.heatLayout .tile[aria-pressed="true"] {
+  outline: 1.5px solid var(--tint);
+  outline-offset: -1px;
+}
+.tracker button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.tracker > .split button:focus-visible {
+  outline-color: var(--accent);
+}
+.habitFoot {
+  font-size: 0.94rem;
+  border-top: 1px solid #ffffff14;
+  padding-top: 13px;
+}
+.habitFoot svg {
+  color: #ffac50;
+  fill: #ff94393b;
+}
+.habitFoot b {
+  color: var(--tint);
+}
+.habitFoot span {
+  border-right: 1px solid #fff4;
+  height: 1rem;
+  margin: 0 4px;
+}
+.habitForm .swatchHabit {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.yearMap {
+  --tint: #56b8ff;
+}
+.yearMap .actions select {
+  flex: 0 1 auto;
+  border: 1px solid #ffffff38;
+  background: #303135;
+  color: white;
+  border-radius: 20px;
+  padding: 7px 12px;
+}
+.heatScroll {
+  overflow-x: auto;
+  padding: 6px 2px;
+  scrollbar-width: thin;
+}
+.heatLayout {
+  display: grid;
+  grid-template-columns: 34px repeat(var(--cols), 1fr);
+  gap: clamp(3px, 0.34cqw, 6px);
+  align-items: center;
+  min-width: 825px;
+  margin: 8px 0;
+}
+.heatLayout small {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.heatLayout > small:first-child {
+  margin-bottom: 4px;
+}
+.tracker .yearMap .tile,
+.later {
+  border-radius: 3px;
+  aspect-ratio: 1;
+  width: 100%;
+  background-color: #ffffff10;
+}
+.tracker .yearMap .tile:not(.l0) {
+  background: color-mix(in srgb, #147dcb var(--shade), #292b2f);
+}
+.tracker .l1 {
+  --level: 36%;
+  --shade: 10%;
+}
+.tracker .l2 {
+  --level: 65%;
+  --shade: 19%;
+}
+.tracker .l3 {
+  --level: 85%;
+  --shade: 36%;
+}
+.tracker .l4 {
+  --shade: 62%;
+}
+.heatFoot {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.tracker .heatFoot .tile {
+  width: 15px;
+}
+.heatFoot output {
+  color: #fff;
+  font-weight: 550;
+}
+/* Alternative views */
+.roomScene {
+  display: flex;
+  align-items: center;
+  min-height: clamp(530px, 68vh, 850px);
+  background: #132032 url("./room.webp") center/cover;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 4%;
+}
+.roomScene .lab {
+  max-width: 380px;
+  width: 100%;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 48px #02081233;
+}
+.trail {
+  align-items: start;
+  grid-template-columns: minmax(260px, 1fr) 2.5fr;
+}
+.trailArt {
+  position: relative;
+  background: url("./journey.webp") center/100% 100%;
+  aspect-ratio: 1.5;
+  border-radius: 20px;
+}
+.trailArt button,
+.trailRow span {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  box-shadow: 0 4px 12px #14162326;
+}
+.trailArt button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 3px solid white;
+}
+.trailArt button.reached,
+.trailRow[aria-pressed="true"] span {
+  background: #236853;
+  color: white;
+}
+.trailArt button[aria-pressed="true"] {
+  background: #ffc675;
+  color: #28170b;
+  outline: 5px solid #fff5;
+}
+.trailRow {
+  justify-content: start;
+  text-align: left;
+  padding: 8px;
+  gap: 14px;
+}
+.trailRow span {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.trailRow[aria-pressed="true"],
+.dialLine[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--line);
+}
+.trail .panel .actions,
+.dialView .actions {
+  margin-top: 16px;
+}
+.dialView {
+  align-items: center;
+  grid-template-columns: 1.25fr 1fr;
+}
+.dialView > svg {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+}
+.dialLine {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border-left: 5px solid;
+}
+@container (max-width:940px) {
+  .habitCards {
+    grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  }
+  .tracker .habitDays button.tile {
+    max-height: 48px;
+    aspect-ratio: auto;
+    height: clamp(28px, 4.4cqw, 44px);
+  }
+  .startGrid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .vista .next .head {
+    flex-wrap: wrap;
+  }
+  .vista .panorama {
+    mask-image: linear-gradient(90deg, transparent, #0002 28%, #000d);
+  }
+}
+@container (max-width:740px) {
+  .startGrid,
+  .trail,
+  .dialView {
+    grid-template-columns: 1fr;
+  }
+  .trailArt {
+    grid-row: 1;
+  }
+  .trailArt button {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .overview.todayStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .overview.todayStats .clock {
+    grid-column: 1/-1;
+    min-height: 72px;
+    height: auto;
+  }
+  .todayStats .head,
+  .todayStats .weekly .split {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .todayStats .weekly .head {
+    flex-wrap: nowrap;
+  }
+  .todayStats .panel {
+    padding: 12px;
+  }
+  .todayStats .head h3 {
+    font-size: 0.94rem;
+  }
+  .todayStats .count {
+    flex-wrap: wrap;
+  }
+  .habitDays small {
+    font-size: 0.74rem;
+  }
+  .roomScene {
+    align-items: end;
+    background-position: 72% center;
+    padding: 12px;
+    min-height: 570px;
+  }
+  .welcomeLine {
+    margin: 12px 0;
+  }
+  .vista .next {
+    padding: 18px;
+  }
+  .vista .next .head {
+    gap: 4px;
+  }
+  .agendaRows button:not(:last-child) span:after {
+    height: 38px;
+  }
+  .tracker > .split > .actions {
+    gap: 3px;
+  }
+  .yearMap .actions {
+    width: 100%;
+  }
+  .yearMap .actions select {
+    max-width: 68%;
+  }
+}
+@container (max-width:430px) {
+  .tracker .habitDays button.tile {
+    height: 8cqw;
+  }
+  .todayStats .weekly .head button {
+    padding: 3px;
+  }
+  .todayStats .head svg {
+    width: 16px;
+  }
+  .overview.todayStats {
+    gap: 8px;
+  }
+  .vista .next > p {
+    font-size: 1.06rem;
+    max-width: 19ch;
+  }
+  .tracker > .split > .actions button {
+    padding-inline: 6px;
+  }
+  .habitFoot {
+    gap: 5px;
+  }
+}
+.tracker .tile {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.tracker .tile i {
+  display: block;
+  width: 46%;
+  height: 46%;
+}
+.tracker .doneToday[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+  color: #fff;
+}
+.trailRow[aria-pressed="true"],
+.dialLine[aria-pressed="true"] {
+  color: var(--ink);
+}
+.tracker .habitDays .tile:not([aria-pressed="true"]) {
+  background: #ffffff0c;
+}
+.progressSky .alpine {
+  left: 50%;
+}
+.vista .next .recommend p {
+  font-size: 0.93rem;
+}
+.vista .recommend small {
+  color: inherit;
+}
+@container (width > 740px) {
+  .overview.todayStats .clock > .clock-readout:nth-child(2) {
+    font-size: clamp(2.6rem, 4.9cqw, 5rem);
+    justify-content: start;
+    gap: 0.36em;
+  }
+}
+
+/* Compact layouts reserve space for whole control names. */
+.habitCard {
+  container-type: inline-size;
+}
+.habitDays .weekdayShort {
+  display: none;
+}
+.heatLayout small {
+  width: max-content;
+}
+@container (width < 260px) {
+  .habitDays .weekdayFull {
+    display: none;
+  }
+  .habitDays .weekdayShort {
+    display: inline;
+  }
+  .habitDays {
+    grid-template-columns: 2.9rem repeat(7, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .habitDays small:first-of-type {
+    white-space: normal;
+  }
+}
+@container (width < 345px) {
+  .tracker > .split > .actions {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    width: 100%;
+  }
+  .tracker > .split > .actions button {
+    padding-inline: 1px;
+  }
+  .tracker > .split > .actions button:nth-child(2) {
+    font-size: 0.91rem;
+  }
+  .page .lab .segment {
+    flex-wrap: wrap;
+    border-radius: 16px;
+    padding: 3px;
+  }
+  .page .lab .segment button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 5px 8px;
+  }
+  .roomScene .lab .actions {
+    gap: 8px;
+  }
+  .todayView .welcomeLine .actions button {
+    font-size: 0.92rem;
+    padding-inline: 9px;
+  }
+}

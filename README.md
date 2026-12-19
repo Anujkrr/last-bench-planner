@@ -1,5 +1,5 @@
 # LAST BENCH
-**Know what to study next.** IAIB 2026 · StudySprint · Smart Study Planner · v2.0
+**Know what to study next.** IAIB 2026 · StudySprint · Smart Study Planner · v2.1.1
 
 Students often have a timetable but little evidence about how they spent the last seven days. Last Bench connects completed sessions, planned work, self-rated confidence and study goals in one browser workspace. It works without an account or remote database.
 
@@ -9,7 +9,7 @@ Students often have a timetable but little evidence about how they spent the las
 
 Select **Explore demo** to see fictional examples without changing personal records. For a manual check, start with an empty workspace and set a weekly target of 10 hours. Log 60 minutes of Science three days ago with confidence 2, then 120 minutes of Maths yesterday with confidence 4. Today should show 3 hours, 30%, a 7-hour shortfall and a Science reminder. Log a recent Science session to clear the reminder. Go to **Progress → History** to search, filter, edit or delete it.
 
-## Screenshots
+## Earlier dashboard screenshots
 
 ![Demo dashboard](docs/desktop.png)
 <img src="docs/phone.png" width="320" alt="Mobile dashboard"> <img src="docs/form.png" width="274" alt="Study entry on a 320 pixel phone"> <img src="docs/alerts.png" width="246" alt="7 hours remaining and Science last studied three days ago">
@@ -64,4 +64,9 @@ Student data stays in versioned localStorage, scoped to the browser profile, dev
 Timers recover from timestamps. The student must confirm study time before it enters History. Browser alarms and notifications need the page to remain open and active. A muted tab, blocked permission, device sleep or browser suspension can delay or suppress reminders. Enable sound after reopening for audio playback. Use a device alarm for critical deadlines.
 
 ## Tools and libraries
-OpenAI ChatGPT and Codex for code, design and QA, OpenAI Image Gen for the original mountain and bench artwork, Codex Cloud on Linux, Sites hosting and preview tooling, Vercel CLI for deployment setup, Git, GitHub connector, GitHub API and GitHub CLI for repository access and publication, Bash, Python 3, python-docx for brief review, ImageMagick, Node.js, npm, Vite with Rolldown, React and React DOM for synchronized interactive panels, Lucide React for icons, Fontsource variable Inter, Manrope and Noto Sans Devanagari, modern HTML, CSS, JavaScript modules and JSX, native progress elements and CSS charts, Intl, localStorage, Web Audio, HTML audio, optional on-device Web Speech synthesis, Piper TTS with ONNX Runtime and FFmpeg for offline voice tracks and the Hindi video, FFprobe for media checks, browser Notifications, Chromium, Playwright WebKit, Playwright, node:test, Node assert, Prettier, curl, unzip and tar. Optional weather uses Open-Meteo. The app uses local rules for recommendations and does not call an AI service. See [licenses](public/THIRD-PARTY.txt) and package-lock.json for the dependency tree.
+OpenAI ChatGPT and Codex for code, design and QA, OpenAI Image Gen for the original mountain, bench, journey and rainy room artwork, Codex Cloud on Linux, Sites hosting and preview tooling, Vercel CLI for deployment setup, Git, GitHub connector, GitHub API and GitHub CLI for repository access and publication, Bash, Python 3, python-docx for brief review, ImageMagick, Node.js, npm, Vite with Rolldown, React and React DOM for synchronized interactive panels, Lucide React for icons, Fontsource variable Inter, Manrope and Noto Sans Devanagari, modern HTML, CSS, JavaScript modules and JSX, native progress elements and CSS charts, Intl, localStorage, Web Audio, HTML audio, optional on-device Web Speech synthesis, Piper TTS with ONNX Runtime and FFmpeg for offline voice tracks and the Hindi video, FFprobe for media checks, browser Notifications, Chromium, Playwright WebKit, Playwright, node:test, Node assert, Prettier, curl, unzip and tar. Optional weather uses Open-Meteo. The app uses local rules for recommendations and does not call an AI service. See [licenses](public/THIRD-PARTY.txt) and package-lock.json for the dependency tree.
+
+## Version 2.1.1
+Today pairs recommendations with a short agenda. Open Planner → Timetable for full controls or Planner → Day dial for a 24-hour schedule. Settings still offers the classic dashboard. Syllabus → Journey maps active syllabus activities in their existing order, five per view. Focus → Study room uses the regular timer, logging and optional rain sound.
+
+Progress → Habit tracker supports manual check-ins, including past dates. Weekly habits count distinct days from Monday through Sunday. A streak holds until the current period closes. Changing frequency recalculates history. The seven-day study target still uses a rolling window. The yearly heatmap switches between study logs (intensity changes at 30, 60, 120 minutes) and habit check-ins (1, 2, 3, 4+). Use arrow keys on the grid to inspect dates. Habit marks never count as study time. Older JSON backups open with three empty starter habits. Fictional examples are confined to demo mode.

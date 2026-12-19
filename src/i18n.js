@@ -1,4 +1,37 @@
-const phrases = `Minutes still needed|शेष मिनट|Baaki minutes
+const phrases = `This habit already exists.|यह आदत पहले से मौजूद है।|Ye habit pehle se hai.
+End date must be on or after start date.|अंतिम तारीख पहली तारीख से पहले नहीं हो सकती।|End date start date se pehle nahi ho sakti.
+Current weeks|हाल के सप्ताह|Recent weeks
+Habit tracker|आदतों का ट्रैकर|Habit tracker
+Reading|पठन|Reading
+Mock tests|मॉक टेस्ट|Mock tests
+Add habit|आदत जोड़ें|Habit jodo
+Edit habit|आदत बदलें|Habit badlo
+Habit name|आदत का नाम|Habit ka naam
+Frequency|कितनी बार|Kitni baar
+Days per week|प्रति सप्ताह दिन|Haftay mein kitne din
+Streak|लगातार|Streak
+Best|सर्वश्रेष्ठ|Best
+weeks|हफ़्ते|hafte
+Mark done|पूरा करें|Done karo
+Done today|आज पूरा|Aaj ho gaya
+Yearly heatmap|पूरे साल का हीटमैप|Yearly heatmap
+Study time|पढ़ाई का समय|Study time
+Habit check-ins|पूरी की गई आदतें|Habit check-ins
+check-ins|बार पूरा|check-ins
+Metric|माप|Metric
+Less|कम|Kam
+More|ज़्यादा|Zyada
+Previous weeks|पिछले हफ़्ते|Pichhle hafte
+Next weeks|अगले हफ़्ते|Agle hafte
+Day dial|दिन की घड़ी|Day dial
+Journey|पढ़ाई का सफ़र|Journey
+Study room|स्टडी रूम|Study room
+Mint|हरा|Green
+Lilac|बैंगनी|Purple
+Amber|पीला|Yellow
+Sky|आसमानी|Blue
+Rose|गुलाबी|Pink
+Minutes still needed|शेष मिनट|Baaki minutes
 Save your session, then take a short break.|सत्र सहेजकर थोड़ा आराम करें।|Session save karke break lo.
 Focus on one thing at a time.|एक बार में एक विषय चुनें।|Ek time par ek subject chuno.
 Study budget|पढ़ाई का समय|Study budget
@@ -526,6 +559,7 @@ export function translate(lang) {
         : lang === "mix"
           ? "Weekly target ke liye " + a + " baaki hai."
           : "You’re " + a + " short of this week’s target.";
-    return (lang === "hi" ? hi[k] : lang === "mix" ? mix[k] : null) || k;
+    const dict = lang==="hi"?hi:lang==="mix"?mix:null;
+    return dict && Object.hasOwn(dict,k) ? dict[k]||k : k;
   };
 }

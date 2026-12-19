@@ -236,7 +236,12 @@ export function Settings() {
           ref={file}
           onChange={async (e) => {
             try {
-              const d = readStore(await e.target.files[0].text());
+              const input = e.currentTarget;
+              const selected = input.files?.[0];
+              if (!selected) return;
+              input.value = "";
+              const d = readStore(await selected.text());
+              if (!input.isConnected) return;
               const isSample =
                 d.demo ??
                 d.sessions.some((x) => x.id === "s00" && x.goal === "goal0");
@@ -255,7 +260,6 @@ export function Settings() {
             } catch {
               alert(t("Invalid backup. No data changed."));
             }
-            e.target.value = "";
           }}
         />
       </div>

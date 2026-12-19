@@ -1,9 +1,11 @@
+import { starterHabits, checkHabits } from "./habits.js";
 import { problems, validRanges } from "./duration.js";
 import { checkAcademic } from "./learning.js";
 export const key = "lastbench.v1";
 export const fresh = () => ({
   version: 2,
   syllabus: [],
+  habits: starterHabits(),
   tests: [],
   mistakes: [],
   revisions: [],
@@ -107,7 +109,8 @@ export function stats(db, today = iso()) {
     week = filter(all, { start: shift(today, -6), end: today }),
     total = sum(week),
     left = Math.max(0, db.target * 60 - total),
-    pct = db.target ? decimal((100 * total) / (db.target * 60)) : 0;
+    rounded = db.target ? decimal((100 * total) / (db.target * 60)) : 0,
+    pct = left > 0 && rounded === 100 ? 99.99 : rounded;
   const minutesBySubject = new Map(
     group(week, (x) => norm(x.subject)).map(([k, a]) => [k, sum(a)]),
   );
@@ -171,6 +174,8 @@ export function readStore(raw, local = false) {
     for (const x of d.plans)
       if (d.sessions.some((y) => y.planId === x.id)) x.done = true;
   }
+  if (d.habits === undefined) d.habits = starterHabits();
+  checkHabits(d.habits, local ? null : iso());
   for (const k of [
     "sessions",
     "plans",
@@ -239,6 +244,19 @@ export function readStore(raw, local = false) {
       !num(d.timer.start) ||
       !num(d.timer.limit) ||
       !str(d.timer.subject) ||
+      [
+        "notes",
+        "chapter",
+        "objective",
+        "unit",
+        "planId",
+        "revision",
+        "type",
+      ].some((k) => d.timer[k] != null && !str(d.timer[k])) ||
+      (!local &&
+        (d.timer.mode === "Stopwatch"
+          ? d.timer.limit !== 0
+          : d.timer.limit === 0)) ||
       !["Pomodoro", "Stopwatch", "Countdown"].includes(d.timer.mode))
   )
     throw Error();
