@@ -159,12 +159,41 @@ export function Entry({ item = {}, timer = false }) {
   const [partial, choosePartial] = useState(false);
   const [detach, unlock] = useState(false),
     precise = (timer || item.ms != null) && !detach;
+  const scrollToError = useRef(false);
+  function report(next) {
+    scrollToError.current = true;
+    set(next);
+  }
   useEffect(() => {
-    if (Object.keys(err).length)
-      document
-        .querySelector("dialog[open] [aria-invalid=true],dialog[open] .error")
-        ?.scrollIntoView({ block: "center" });
+    if (!scrollToError.current) return;
+    scrollToError.current = false;
+    document
+      .querySelector("dialog[open] [aria-invalid=true],dialog[open] .error")
+      ?.scrollIntoView({ block: "center" });
   }, [err]);
+  function clearError(name) {
+    if (!Object.hasOwn(err, name)) return;
+    set((current) => {
+      const next = { ...current };
+      delete next[name];
+      return next;
+    });
+  }
+  function checkCorrection(e) {
+    const { name } = e.target;
+    if (!Object.hasOwn(err, name)) return;
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
+    const remaining = errors(
+      {
+        ...fields,
+        minutes: Number(fields.minutes),
+        confidence: rate,
+      },
+      today,
+    );
+    if (["subject", "date", "minutes"].includes(name) && !remaining[name])
+      clearError(name);
+  }
   function submit(e) {
     let v = data(e),
       x = {
@@ -189,7 +218,7 @@ export function Entry({ item = {}, timer = false }) {
     delete x.longBreak;
     delete x.outcome;
     const result = prepare(x, db.sessions);
-    if (result.err) return set(result.err);
+    if (result.err) return report(result.err);
     if (lock.current) return;
     if (timer && db.timer?.id !== item.timerId) {
       alert(t("This timer changed in another tab."));
@@ -197,20 +226,20 @@ export function Entry({ item = {}, timer = false }) {
       return;
     }
     if (timer && (db.timer.start || db.timer.elapsed !== item.ms))
-      return set({ minutes: "This timer changed in another tab." });
+      return report({ minutes: "This timer changed in another tab." });
     if (
       x.planId &&
       !item.id &&
       !timer &&
       db.sessions.some((y) => y.planId === x.planId)
     )
-      return set({ minutes: "This plan is already logged." });
+      return report({ minutes: "This plan is already logged." });
     if (
       partial &&
       v.left &&
       (!Number.isInteger(+v.left) || +v.left < 1 || +v.left > 1440)
     )
-      return set({ left: "Enter 1 to 1,440 whole minutes." });
+      return report({ left: "Enter 1 to 1,440 whole minutes." });
     const plans = db.plans.map((y) =>
       y.id === x.planId && v.outcome
         ? {
@@ -229,7 +258,9 @@ export function Entry({ item = {}, timer = false }) {
             : r,
         );
     if (new Set(revisions.map(identity)).size !== revisions.length)
-      return set({ subject: "Already scheduled. Edit the existing revision." });
+      return report({
+        subject: "Already scheduled. Edit the existing revision.",
+      });
     lock.current = save(
       {
         ...db,
@@ -262,7 +293,7 @@ export function Entry({ item = {}, timer = false }) {
     .filter(Boolean);
   return (
     <Dialog title={item.id ? "Edit session" : "Log study"}>
-      <form noValidate onSubmit={submit}>
+      <form noValidate onSubmit={submit} onChange={checkCorrection}>
         {precise && (
           <div className="hint">
             <b>
@@ -358,7 +389,14 @@ export function Entry({ item = {}, timer = false }) {
           <legend>{t("Confidence")}</legend>
           <div className="ratings">
             {[1, 2, 3, 4, 5].map((n) => (
-              <Btn key={n} aria-pressed={rate === n} onClick={() => score(n)}>
+              <Btn
+                key={n}
+                aria-pressed={rate === n}
+                onClick={() => {
+                  score(n);
+                  clearError("confidence");
+                }}
+              >
                 {n}
               </Btn>
             ))}
