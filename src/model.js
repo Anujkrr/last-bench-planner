@@ -39,8 +39,9 @@ export const valid = (s) =>
 export const norm = (s) => s.trim().toLowerCase();
 export const uid = () =>
   crypto.randomUUID?.() || Date.now() + "-" + Math.random();
-export const sum = (a) =>
-  a.reduce((s, x) => s + (x.ms ?? Math.round(x.minutes * 60000)), 0) / 60000;
+const sumMs = (a) =>
+  a.reduce((s, x) => s + (x.ms ?? Math.round(x.minutes * 60000)), 0);
+export const sum = (a) => sumMs(a) / 60000;
 export const avg = (a) =>
   a.length ? a.reduce((s, x) => s + x.confidence, 0) / a.length : 0;
 export const decimal = (n) => +n.toFixed(2);
@@ -107,9 +108,12 @@ export function group(a, by) {
 export function stats(db, today = iso()) {
   const all = filter(db.sessions),
     week = filter(all, { start: shift(today, -6), end: today }),
-    total = sum(week),
-    left = Math.max(0, db.target * 60 - total),
-    rounded = db.target ? decimal((100 * total) / (db.target * 60)) : 0,
+    // Compare in timer milliseconds so decimal hours cannot leave a phantom gap.
+    targetMs = Math.round(db.target * 3600000),
+    totalMs = sumMs(week),
+    total = totalMs / 60000,
+    left = Math.max(0, targetMs - totalMs) / 60000,
+    rounded = targetMs ? decimal((100 * totalMs) / targetMs) : 0,
     pct = left > 0 && rounded === 100 ? 99.99 : rounded;
   const minutesBySubject = new Map(
     group(week, (x) => norm(x.subject)).map(([k, a]) => [k, sum(a)]),

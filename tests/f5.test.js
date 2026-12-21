@@ -33,3 +33,18 @@ test("LB-08: lowest individual ratings tie even when averages differ", () => {
   db.sessions.splice(1, 1);
   assert.deepEqual(tied(), [["Science", 4]]);
 });
+
+test("Decimal weekly goals distinguish completion from one millisecond short", () => {
+  const date = "2026-03-12";
+  const session = { subject: "Maths", date, minutes: 498, confidence: 4 };
+  const db = { ...fresh(), target: 8.3, sessions: [session] };
+  const calculate = () => stats(db, "2026-03-13");
+  const exact = calculate();
+  assert.deepEqual([exact.total, exact.left, exact.pct], [498, 0, 100]);
+
+  const ms = 498 * 60000 - 1;
+  db.sessions = [{ ...session, ms, minutes: ms / 60000 }];
+  const short = calculate();
+  assert.equal(short.left, 1 / 60000);
+  assert.equal(short.pct, 99.99);
+});
